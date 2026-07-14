@@ -21,6 +21,21 @@
 
 <body>
 
+    <!-- Loading Screen -->
+    <div id="loading">
+
+        <!-- Ganti logo.png -->
+        <img src="./assets/Images/back-latar.png" alt="Logo" class="loader-logo">
+
+        <div class="loading-text">
+            Loading...
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+
+    </div>
 
 
     <div class="scroll-progress-bar" id="progressBar"></div>
@@ -86,7 +101,7 @@
 
             <div class="image-layer" data-aos="fade-left">
                 <!-- Ganti src dengan foto asli Anda -->
-                <img src="./assets/Images/profil.jpeg" alt="images" class="hero-photo">
+                <img src="./assets/Images/back-latar1.png" alt="images" class="hero-photo">
             </div>
         </section>
 
@@ -149,24 +164,24 @@
                         <div class="card-content">
                             <span class="card-category">E-Commerce</span>
                             <h3 class="card-title">ROICT COFFEE</h3>
-                            <a href="https://mesondev.github.io/roict-coffee.io/" target="_blank"
-                                class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="https://mesondev.github.io/roict-coffee.io/" target="_blank" class="card-link">Live
+                                Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
 
                     <!-- halaman Kedua Website Dashboard -->
                     <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="200">
                         <div class="thumb-wrapper">
-                            <img src="./assets/Images/Market/web-gereja.png" alt="IKBM">
+                            <img src="./assets/Images/Market/porfolio.jpeg" alt="IKBM">
                             <div class="card-overlay">
-                                <a href="https://mesondev.github.io/gereja.yohanes.entrop.io/" target="_blank"
+                                <a href="https://mesondev.github.io/messondev.github.io" target="_blank"
                                     class="view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                         <div class="card-content">
-                            <span class="card-category">Baptist Church</span>
-                            <h3 class="card-title">SI Gereja Baptis Yoohanes Entrop</h3>
-                            <a href="https://mesondev.github.io/gereja.yohanes.entrop.io/" target="_blank"
+                            <span class="card-category">PORTOFLIO</span>
+                            <h3 class="card-title">Profile Me</h3>
+                            <a href="https://mesondev.github.io/messondev.github.io" target="_blank"
                                 class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
@@ -174,7 +189,7 @@
                     <!-- halaman ketiga Design -->
                     <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="200">
                         <div class="thumb-wrapper">
-                            <img src="./assets/Images/temlate.png" alt="IKBM">
+                            <img src="./assets/Images/template.png" alt="IKBM">
                             <div class="card-overlay">
                                 <a href="https://github.com/mesondev/messondev.github.io" target="_blank"
                                     class="view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -188,22 +203,22 @@
                         </div>
                     </div>
 
-                    <!-- halaman Ketiga Design -->
-                    <!-- <div class="project-card show" data-category="design" data-aos="fade-up" data-aos-delay="300">
+                    <!-- halaman Ke-Empat Design -->
+                    <div class="project-card show" data-category="design" data-aos="fade-up" data-aos-delay="300">
                         <div class="thumb-wrapper">
-                            <img src="./assets/images/market/template.png" alt="Design">
+                            <img src="./assets/Images/Market/personal.png" alt="Design">
                             <div class="card-overlay">
                                 <a href="https://mesondev.github.io/messondev.github.io/" class="view-btn"><i
                                         class="fa-solid fa-magnifying-glass"></i></a>
                             </div>
                         </div>
                         <div class="card-content">
-                            <span class="card-category">Community EdukasiCode</span>
-                            <h3 class="card-title">EdukasiCode</h3>
-                            <a href="https://edukasicode.netlify.app/" target="_blank" class="card-link">Live Demo <i
-                                    class="fa-solid fa-arrow-right"></i></a>
+                            <span class="card-category">Profile Gereja Baptis Yohanes Entrop</span>
+                            <h3 class="card-title">Baptist Church</h3>
+                            <a href="https://mesondev.github.io/gbyohanes-entrop.io/" target="_blank"
+                                class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
-                    </div> -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -424,6 +439,18 @@
         </a>
     </div>
 
+    <!-- loading screen -->
+    <script>
+        window.addEventListener("load", function () {
+
+            setTimeout(function () {
+
+                document.getElementById("loading").classList.add("hide");
+
+            }, 3000);
+
+        });
+    </script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="./assets/Js/Javascript.js"> </script>
     <script src="./assets/Js/main.js"> </script>
