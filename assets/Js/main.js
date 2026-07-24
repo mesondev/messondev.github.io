@@ -1,87 +1,57 @@
-// 1. Init AOS
-AOS.init({ duration: 800, once: true, offset: 100 });
+// Menjalankan seluruh interaksi setelah struktur halaman selesai dimuat.
+document.addEventListener('DOMContentLoaded', () => {
+  // Mengaktifkan animasi masuk bila library AOS tersedia.
+  if (window.AOS) AOS.init({ duration: 700, once: true, offset: 70 });
 
-// 2. Set Year
-document.getElementById('year').textContent = new Date().getFullYear();
-document.getElementById('yearFooter').textContent = new Date().getFullYear();
+  // Menyisipkan tahun saat ini pada sidebar dan footer.
+  const year = new Date().getFullYear();
+  document.querySelectorAll('#year, #yearFooter').forEach((el) => { el.textContent = year; });
 
-// 3. Typing Effect (Updated Roles)
-const roles = ["Developer", "Fotografer Papua", "Edukasi Coding", "Videography", "Belajar Bersama SaCode"];
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typeSpeed = 100;
-const deleteSpeed = 50;
-const delayBetween = 2000;
-const typingElement = document.getElementById('typing-text');
+  // Efek teks bergantian untuk menunjukkan bidang yang dikerjakan.
+  const roles = ['Web Developer', 'Fotografer Papua', 'Edukator Coding', 'Content Creator'];
+  const typingElement = document.getElementById('typing-text');
+  let roleIndex = 0, charIndex = 0, deleting = false;
+  const typeRole = () => {
+    if (!typingElement) return;
+    const word = roles[roleIndex];
+    charIndex += deleting ? -1 : 1;
+    typingElement.textContent = word.slice(0, charIndex);
+    let delay = deleting ? 45 : 85;
+    if (!deleting && charIndex === word.length) { deleting = true; delay = 1800; }
+    else if (deleting && charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 380; }
+    window.setTimeout(typeRole, delay);
+  };
+  typeRole();
 
-function typeRole() {
-    const currentRole = roles[roleIndex];
+  // Membuka dan menutup sidebar khusus pada ukuran layar ponsel.
+  const sidebar = document.getElementById('sidebar');
+  window.toggleSidebar = () => sidebar?.classList.toggle('active');
+  window.closeMobileMenu = () => { if (window.innerWidth <= 820) sidebar?.classList.remove('active'); };
 
-    if (isDeleting) {
-        typingElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-    }
+  // Menandai menu aktif serta memperbarui indikator kemajuan saat halaman digulir.
+  const navLinks = [...document.querySelectorAll('.nav-link')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const updateScroll = () => {
+    const root = document.documentElement;
+    const maxScroll = root.scrollHeight - root.clientHeight;
+    document.getElementById('progressBar').style.width = `${maxScroll ? root.scrollTop / maxScroll * 100 : 0}%`;
+    let current = sections[0]?.id;
+    sections.forEach((section) => { if (window.scrollY >= section.offsetTop - 180) current = section.id; });
+    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
 
-    if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true;
-        setTimeout(typeRole, delayBetween);
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(typeRole, 500);
-    } else {
-        setTimeout(typeRole, isDeleting ? deleteSpeed : typeSpeed);
-    }
-}
-document.addEventListener('DOMContentLoaded', typeRole);
+  // Menyaring kartu aplikasi berdasarkan kategori yang dipilih pengguna.
+  window.filterProjects = (category, button) => {
+    document.querySelectorAll('.filter-btn').forEach((item) => item.classList.toggle('active', item === button));
+    document.querySelectorAll('.project-card').forEach((item) => item.classList.toggle('hide', category !== 'all' && item.dataset.category !== category));
+  };
+  document.querySelectorAll('.filter-btn').forEach((button) => button.addEventListener('click', () => window.filterProjects(button.dataset.filter, button)));
 
-// 4. Sidebar Toggle
-function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('active');
-}
-function closeMobileMenu() {
-    if (window.innerWidth <= 992) {
-        document.getElementById('sidebar').classList.remove('active');
-    }
-}
-
-// 5. Scroll Progress & Active Link
-window.addEventListener('scroll', () => {
-    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (scrollTop / scrollHeight) * 100;
-    document.getElementById('progressBar').style.width = scrolled + '%';
-
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= (sectionTop - 200)) current = section.getAttribute('id');
-    });
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').includes(current)) link.classList.add('active');
-    });
+  // Mengganti panel riwayat tanpa berpindah halaman.
+  window.openTab = (event, tabName) => {
+    document.querySelectorAll('.tab-pane').forEach((tab) => tab.classList.toggle('active', tab.id === tabName));
+    document.querySelectorAll('.tab-btn').forEach((tab) => tab.classList.toggle('active', tab === event.currentTarget));
+  };
 });
-
-// 6. Tabs
-function openTab(evt, tabName) {
-    const tabContents = document.getElementsByClassName("tab-pane");
-    for (let i = 0; i < tabContents.length; i++) {
-        tabContents[i].classList.remove("active");
-        tabContents[i].style.display = "none";
-    }
-    const tabBtns = document.getElementsByClassName("tab-btn");
-    for (let i = 0; i < tabBtns.length; i++) {
-        tabBtns[i].classList.remove("active");
-    }
-    const targetTab = document.getElementById(tabName);
-    targetTab.style.display = "block";
-    setTimeout(() => targetTab.classList.add("active"), 10);
-    evt.currentTarget.classList.add("active");
-}

@@ -48,7 +48,7 @@
         <div class="sidebar-top">
             <div class="profile-section">
                 <img src="./assets/Images/images1.jpeg" alt="Meson" class="avatar">
-                <h2 class="name-sidebar">Meson Wakerkwa</h2>
+                <h3 class="name-sidebar">Meson Wakerkwa</h3>
                 <p>Web Design | Developer </p>
                 <div class="social-sidebar">
                     <a href="https://github.com/WakerkwaMeson" target="_blank"><i class="fa-brands fa-github"></i></a>
@@ -88,7 +88,7 @@
             <div class="bg-layer"></div>
 
             <div class="text-layer" data-aos="fade-right">
-                <span class="greeting">👋 Hello, I am</span>
+                <span class="greeting">Halo, saya</span>
                 <h1>Meson <span class="highlight">Wakerkwa</span></h1>
                 <div class="role-wrapper">
                     I'm a <span id="typing-text" class="role-text"></span>
@@ -107,7 +107,7 @@
 
         <!-- ABOUT / EXPERIENCE SECTION -->
         <section id="about" class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header container" data-aos="fade-up">
                 <span class="section-subtitle">Tentang Saya</span>
                 <h2 class="section-title">Perjalanan & Komunitas</h2>
             </div>
@@ -147,11 +147,11 @@
                 </div>
 
                 <div class="filter-buttons" data-aos="fade-up">
-                    <button class="filter-btn active" onclick="filterProjects('all')">Semua</button>
-                    <button class="filter-btn" onclick="filterProjects('web')">Website</button>
-                    <button class="filter-btn" onclick="filterProjects('design')">Desain</button>
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="web">Website</button>
+                    <button class="filter-btn" data-filter="design">Desain</button>
                 </div>
-                <!-- Halaman Pertama Pages -->
+                <!-- Daftar karya dibuat sebagai kartu aplikasi interaktif. -->
                 <div class="portfolio-grid">
                     <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="100">
                         <div class="thumb-wrapper">
@@ -164,6 +164,8 @@
                         <div class="card-content">
                             <span class="card-category">E-Commerce</span>
                             <h3 class="card-title">ROICT COFFEE</h3>
+                            <p class="card-description">Aplikasi katalog kopi dengan tampilan belanja yang hangat dan mudah digunakan.</p>
+                            <div class="app-meta"><span><i class="fa-solid fa-circle-check"></i> Live</span><span>Web App</span></div>
                             <a href="https://mesondev.github.io/roict-coffee.io/" target="_blank" class="card-link">Live
                                 Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
@@ -181,6 +183,8 @@
                         <div class="card-content">
                             <span class="card-category">PORTOFLIO</span>
                             <h3 class="card-title">Profile Me</h3>
+                            <p class="card-description">Aplikasi profil personal untuk menampilkan karya, kemampuan, dan informasi kontak.</p>
+                            <div class="app-meta"><span><i class="fa-solid fa-circle-check"></i> Live</span><span>Personal</span></div>
                             <a href="https://mesondev.github.io/messondev.github.io" target="_blank"
                                 class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
@@ -198,6 +202,8 @@
                         <div class="card-content">
                             <span class="card-category">Community EdukasiCode</span>
                             <h3 class="card-title">EdukasiCode</h3>
+                            <p class="card-description">Platform belajar komunitas untuk berbagi materi coding secara sederhana.</p>
+                            <div class="app-meta"><span><i class="fa-solid fa-code"></i> Source</span><span>Education</span></div>
                             <a href="https://github.com/mesondev/messondev.github.io" target="_blank"
                                 class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
@@ -215,6 +221,8 @@
                         <div class="card-content">
                             <span class="card-category">Profile Gereja Baptis Yohanes Entrop</span>
                             <h3 class="card-title">Baptist Church</h3>
+                            <p class="card-description">Website profil organisasi untuk menyampaikan informasi dan kegiatan komunitas.</p>
+                            <div class="app-meta"><span><i class="fa-solid fa-circle-check"></i> Live</span><span>Community</span></div>
                             <a href="https://mesondev.github.io/gbyohanes-entrop.io/" target="_blank"
                                 class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
@@ -362,7 +370,7 @@
 
 
         <!-- BAGIAN PROFIL DETAIL (Sesuai Gambar: Kiri Foto, Kanan Teks Biru) -->
-        <section id="about">
+        <section id="about-detail">
             <div class="container">
                 <div class="profile-detail-layout" data-aos="zoom-in">
                     <!-- KIRI: Foto Besar (Orang dengan jaket denim) -->
@@ -399,7 +407,7 @@
                                         class="fa-brands fa-youtube"></i></a>
                             </div>
                             <div class="openai-note">
-                                _ Tulisan ini dibantu oleh OpenAI 😁 🙏
+                                Portofolio pribadi Meson Wakerkwa
                             </div>
                         </div>
                     </div>
@@ -452,7 +460,6 @@
         });
     </script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="./assets/Js/Javascript.js"> </script>
     <script src="./assets/Js/main.js"> </script>
 </body>
 
