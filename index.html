@@ -99,6 +99,11 @@
                     👋🏽 Halo, saya Meson! Saya mahasiswa Informatika di Uningrat Papua, fokus belajar web programming.
                     Saat ini saya aktif di komunitas SaCode yang metode belajarnya sangat mudah dipahami.
                 </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#portfolio">Lihat proyek <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="button button-secondary" href="https://wa.me/628134893823" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Hubungi saya</a>
+                </div>
+                <div class="hero-note"><span class="status-dot"></span> Terus belajar, terus berkarya dari Papua</div>
             </div>
 
             <div class="image-layer" data-aos="fade-left">
@@ -116,7 +121,7 @@
 
             <div class="about-layout" data-aos="fade-up" data-aos-delay="10">
                 <div class="about-img-wrapper">
-                    <img src="https://sacode.web.id/images/logo-sacode-web-2025-dark.png"
+                    <img src="https://sacode.web.id/images/logo-sacode-web-2025-dark.png" loading="lazy"
                         onerror="this.src='https://picsum.photos/seed/sacode/600/400'" alt="Komunitas SaCode Papua">
                 </div>
                 <div class="about-content">
@@ -145,17 +150,17 @@
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
                     <span class="section-subtitle">Galeri Karya Terbaru</span>
-                    <h2 class="section-title">Proyek & Portofolio</h2>
+                    <h2 class="section-title">Galery & Proyeck</h2>
                 </div>
 
                 <div class="filter-buttons" data-aos="fade-up">
-                    <button class="filter-btn active" data-filter="all">Semua</button>
-                    <button class="filter-btn" data-filter="web">Website</button>
-                    <button class="filter-btn" data-filter="design">Desain</button>
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">Semua</button>
+                    <button class="filter-btn" data-filter="app" aria-pressed="false">Aplikasi</button>
+                    <button class="filter-btn" data-filter="landing" aria-pressed="false">Landing Page</button>
                 </div>
                 <!-- Daftar karya dibuat sebagai kartu aplikasi interaktif. -->
                 <div class="portfolio-grid">
-                    <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card show" data-category="landing" data-aos="fade-up" data-aos-delay="100">
                         <div class="thumb-wrapper">
                             <img src="./assets/Images/Market/roict-coffee.png" alt="Kopi Tiom">
                             <div class="card-overlay">
@@ -174,7 +179,7 @@
                     </div>
 
                     <!-- halaman Kedua Website Dashboard -->
-                    <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card show" data-category="app" data-aos="fade-up" data-aos-delay="200">
                         <div class="thumb-wrapper">
                             <img src="./assets/Images/Market/smpn4pirime.jpeg" alt="IKBM">
                             <div class="card-overlay">
@@ -186,14 +191,14 @@
                             <span class="card-category">SIMS | APLIKASI SMP NEGERI 4 PIRIME</span>
                             <h3 class="card-title">SIMS - Sistem Informasi Sekolah</h3>
                             <p class="card-description">Aplikasi Smp Negeri 4 Pirime sekalinggus portal  untuk membantu Informasi Sekolah Dan Mengolah Data</p>
-                            <div class="app-meta"><span><i class="fa-solid fa-circle-check"></i> Live</span><span>Personal</span></div>
+                            <div class="app-meta"><span><i class="fa-solid fa-circle-check"></i> Live</span><span>Aplikasi</span></div>
                             <a href="https://github.com/mesondev/reimagined-giggle" target="_blank"
                                 class="card-link">Live Demo <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
 
                     <!-- halaman ketiga Design -->
-                    <div class="project-card show" data-category="web" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card show" data-category="app" data-aos="fade-up" data-aos-delay="200">
                         <div class="thumb-wrapper">
                             <img src="./assets/Images/template.png" alt="IKBM">
                             <div class="card-overlay">
@@ -212,7 +217,7 @@
                     </div>
 
                     <!-- halaman Ke-Empat Design -->
-                    <div class="project-card show" data-category="design" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card show" data-category="landing" data-aos="fade-up" data-aos-delay="300">
                         <div class="thumb-wrapper">
                             <img src="./assets/Images/Market/personal.png" alt="Design">
                             <div class="card-overlay">
@@ -452,13 +457,9 @@
     <!-- loading screen -->
     <script>
         window.addEventListener("load", function () {
-
-            setTimeout(function () {
-
-                document.getElementById("loading").classList.add("hide");
-
-            }, 3000);
-
+            window.setTimeout(function () {
+                document.getElementById("loading")?.classList.add("hide");
+            }, 250);
         });
     </script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

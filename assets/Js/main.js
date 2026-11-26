@@ -54,12 +54,30 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateScroll, { passive: true });
   updateScroll();
 
-  // Menyaring kartu aplikasi berdasarkan kategori yang dipilih pengguna.
-  window.filterProjects = (category, button) => {
-    document.querySelectorAll('.filter-btn').forEach((item) => item.classList.toggle('active', item === button));
-    document.querySelectorAll('.project-card').forEach((item) => item.classList.toggle('hide', category !== 'all' && item.dataset.category !== category));
+  // Filter galeri: kategori dipetakan ke kartu di dalam galeri saja.
+  const portfolio = document.getElementById('portfolio');
+  const filterButtons = [...(portfolio?.querySelectorAll('.filter-btn') ?? [])];
+  const projectCards = [...(portfolio?.querySelectorAll('.project-card') ?? [])];
+  const applyProjectFilter = (category = 'all', activeButton = filterButtons[0]) => {
+    filterButtons.forEach((button) => {
+      const isActive = button === activeButton;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+
+    projectCards.forEach((card) => {
+      const isVisible = category === 'all' || card.dataset.category === category;
+      card.hidden = !isVisible;
+      card.classList.toggle('hide', !isVisible);
+    });
+
+    if (window.AOS && typeof AOS.refreshHard === 'function') AOS.refreshHard();
   };
-  document.querySelectorAll('.filter-btn').forEach((button) => button.addEventListener('click', () => window.filterProjects(button.dataset.filter, button)));
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => applyProjectFilter(button.dataset.filter, button));
+  });
+  if (filterButtons.length) applyProjectFilter(filterButtons[0].dataset.filter, filterButtons[0]);
 
   // Mengganti panel riwayat tanpa berpindah halaman.
   window.openTab = (event, tabName) => {
