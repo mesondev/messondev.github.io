@@ -43,7 +43,8 @@ button { font: inherit; }
 .nav-link:hover, .nav-link.active { color: #18130b; background: var(--primary); box-shadow: 0 8px 18px rgba(246, 189, 74, .15); }
 .sidebar-footer { color: #737b88; text-align: center; font-size: .7rem; }
 .main-content { margin-left: var(--sidebar-width); }
-.mobile-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 1100; width: 46px; height: 46px; border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); background: rgba(17,21,29,.9); backdrop-filter: blur(12px); cursor: pointer; }
+.mobile-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 1100; width: 46px; height: 46px; border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); background: rgba(17,21,29,.9); backdrop-filter: blur(12px); cursor: pointer; transition: right .35s ease, background .25s ease; }
+.menu-backdrop { display: none; }
 
 /* 4. Struktur halaman dan area hero utama. */
 section { padding: clamp(68px, 9vw, 116px) clamp(24px, 6vw, 88px); }
@@ -129,5 +130,12 @@ section { padding: clamp(68px, 9vw, 116px) clamp(24px, 6vw, 88px); }
 
 /* 9. Penyesuaian tata letak untuk tablet dan ponsel. */
 @media (max-width: 1050px) { :root { --sidebar-width: 254px; } .hero-wrapper { gap: 38px; } }
-@media (max-width: 820px) { .sidebar { width: 278px; transform: translateX(-105%); box-shadow: var(--shadow); }.sidebar.active { transform: none; }.mobile-toggle { display: grid; place-items: center; }.main-content { margin-left: 0; }.hero-wrapper { min-height: auto; grid-template-columns: 1fr; padding-top: 105px; }.text-layer { text-align: center; }.intro-text { margin-inline: auto; }.image-layer { width: min(100%,380px); justify-self: center; grid-row: 1; }.hero-photo { border-radius: 22px; box-shadow: 14px 14px 0 rgba(246,189,74,.11), var(--shadow); }.about-layout, .profile-detail-layout { grid-template-columns: 1fr; }.about-img-wrapper, .profile-detail-img { min-height: 220px; }.portfolio-grid { grid-template-columns: 1fr; }.footer-content { align-items: flex-start; flex-direction: column; }.floating-left { right: 15px; bottom: 15px; }.skills-grid { grid-template-columns: 1fr; } }
+@media (max-width: 820px) {
+  .sidebar { inset: 0 0 0 auto; width: min(82vw, 320px); padding: 78px 20px 22px; transform: translateX(105%); border-right: 0; border-left: 1px solid var(--border-color); box-shadow: var(--shadow); }
+  .sidebar.active { transform: none; }
+  .mobile-toggle { display: grid; place-items: center; }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 950; border: 0; background: rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; cursor: pointer; }
+  .menu-backdrop.active { opacity: 1; visibility: visible; }
+  .main-content { margin-left: 0; }.hero-wrapper { min-height: auto; grid-template-columns: 1fr; padding-top: 105px; }.text-layer { text-align: center; }.intro-text { margin-inline: auto; }.image-layer { width: min(100%,380px); justify-self: center; grid-row: 1; }.hero-photo { border-radius: 22px; box-shadow: 14px 14px 0 rgba(246,189,74,.11), var(--shadow); }.about-layout, .profile-detail-layout { grid-template-columns: 1fr; }.about-img-wrapper, .profile-detail-img { min-height: 220px; }.portfolio-grid { grid-template-columns: 1fr; }.footer-content { align-items: flex-start; flex-direction: column; }.floating-left { right: 15px; bottom: 15px; }.skills-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 480px) { section { padding-inline: 18px; }.text-layer h1 { font-size: 2rem; }.about-layout, .profile-detail-layout, .tabs-container { padding: 20px; border-radius: 17px; }.detail-footer { align-items: flex-start; flex-direction: column; }.tab-header { gap: 5px; }.tab-btn { padding: 8px 10px; font-size: .85rem; }.footer { padding-inline: 18px; }.floating-left { display: none; } }

@@ -25,8 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Membuka dan menutup sidebar khusus pada ukuran layar ponsel.
   const sidebar = document.getElementById('sidebar');
-  window.toggleSidebar = () => sidebar?.classList.toggle('active');
-  window.closeMobileMenu = () => { if (window.innerWidth <= 820) sidebar?.classList.remove('active'); };
+  const mobileToggle = document.querySelector('.mobile-toggle');
+  const menuBackdrop = document.querySelector('.menu-backdrop');
+  const setMobileMenu = (isOpen) => {
+    sidebar?.classList.toggle('active', isOpen);
+    menuBackdrop?.classList.toggle('active', isOpen);
+    mobileToggle?.setAttribute('aria-expanded', String(isOpen));
+    mobileToggle?.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    mobileToggle?.querySelector('i')?.classList.toggle('fa-bars', !isOpen);
+    mobileToggle?.querySelector('i')?.classList.toggle('fa-xmark', isOpen);
+  };
+  window.toggleSidebar = () => setMobileMenu(!sidebar?.classList.contains('active'));
+  window.closeMobileMenu = () => { if (window.innerWidth <= 820) setMobileMenu(false); };
+  window.addEventListener('keydown', (event) => { if (event.key === 'Escape') window.closeMobileMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 820) setMobileMenu(false); });
 
   // Menandai menu aktif serta memperbarui indikator kemajuan saat halaman digulir.
   const navLinks = [...document.querySelectorAll('.nav-link')];
